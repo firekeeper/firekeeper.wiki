@@ -2,6 +2,16 @@
 
 <!-- toc orderedList:0 -->
 
+- [variables](#variables)
+	- [`$design-size`](#design-size)
+	- [`$dev-size`](#dev-size)
+	- [`$root-size`](#root-size)
+	- [`$ratio`](#ratio)
+	- [`$default-unit`](#default-unit)
+	- [`$media-list`](#media-list)
+	- [`$font-color`](#font-color)
+	- [`$font-size`](#font-size)
+	- [`$font-family`](#font-family)
 - [gird 栅格系统](#gird-栅格系统)
 	- [`@mixin grid`](#mixin-grid)
 	- [`@mixin make-grid($num)`](#mixin-make-gridnum)
@@ -18,9 +28,55 @@
 	- [`@function default-unit($value)`](#function-default-unitvalue)
 	- [`@function u($value)`](#function-uvalue)
 - [util](#util)
-- [variables](#variables)
+	- [`@function eq($val1, $val2)`](#function-eqval1-val2)
+	- [`@mixin padding($size...)`](#mixin-paddingsize)
+	- [`@mixin margin($size...)`](#mixin-marginsize)
+	- [`@mixin relative($size...)`](#mixin-relativesize)
+	- [`@mixin absolute($size...)`](#mixin-absolutesize)
+	- [`@mixin fixed($size...)`](#mixin-fixedsize)
+	- [`@mixin size($width, $height)`](#mixin-sizewidth-height)
+	- [`%clearfix`](#clearfix)
+	- [`%ellipsis`](#ellipsis)
 
 <!-- tocstop -->
+
+## variables
+
+### `$design-size`
+
+设计稿的尺寸。
+
+### `$dev-size`
+
+开发尺寸。
+
+### `$root-size`
+
+根节点 html 的 font-size。
+
+### `$ratio`
+
+设计稿尺寸与开发尺寸的比例。
+
+### `$default-unit`
+
+默认单位。
+
+### `$media-list`
+
+移动端开发 media 的断点。
+
+### `$font-color`
+
+设置默认字体颜色。
+
+### `$font-size`
+
+设置默认字体大小。
+
+### `$font-family`
+
+设置默认字体。
 
 ## gird 栅格系统
 
@@ -210,4 +266,157 @@ u(100)
 
 ## util
 
-## variables
+### `@function eq($val1, $val2)`
+
+$val1, $val2: 比较的两个值;
+
+return: true 或 false;
+
+比较两个值是否相等，Sass 中 == 默认只比较数值不比较单位，例如 1px == 1rem，而 `eq` 函数还会比较单位，所以 eq(1px, 1rem) == false。
+
+同样，该函数也可以作用于 `list` 类型。
+
+Sass:
+
+```sass
+// false
+eq(1px, 1rem)
+// true
+eq(1, 1)
+// true
+eq(1 2, 1 2)
+```
+
+### `@mixin padding($size...)`
+
+$size...: padding 的尺寸，至少接收一个参数，最多四个。
+
+设置 padding 的尺寸，默认顺序为顺时针，分别是 上 右 下 左，如果不想设置某个方向，则可以使用 n 来代替。
+
+只设置一个值
+
+Sass:
+
+```sass
+.padding
+    +padding(10px)
+```
+
+Css:
+
+```css
+.padding {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+}
+```
+
+设置两个值
+
+Sass:
+
+```sass
+.padding
+    +padding(10px, 20px)
+```
+
+Css:
+
+```css
+.padding {
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+}
+```
+
+使用占位符
+
+Sass:
+
+```sass
+.padding
+    +padding(n, 10px)
+```
+
+Css:
+
+```css
+.padding {
+    padding-right: 10px;
+    padding-left: 10px;
+}
+```
+
+### `@mixin margin($size...)`
+
+使用方式同 [`padding`](#mixin-paddingsize)
+
+### `@mixin relative($size...)`
+
+使用方式同 [`padding`](#mixin-paddingsize)
+
+### `@mixin absolute($size...)`
+
+使用方式同 [`padding`](#mixin-paddingsize)
+
+### `@mixin fixed($size...)`
+
+使用方式同 [`padding`](#mixin-paddingsize)
+
+### `@mixin size($width, $height)`
+
+$width: 设置宽度;
+
+$height: 设置高度，默认值: \_;
+
+设置尺寸，第二个值是可选的，如果不填，则宽高一致，如果填 n，则只设置高。
+
+Sass:
+
+```sass
+.size
+    +size(10px)
+
+.size2
+    +size(10px, 20px)
+
+.size3
+    +size(10px, n)
+```
+
+Css:
+
+```css
+.size {
+    width: 10px;
+    height: 10px;
+}
+
+.size2 {
+    width: 10px;
+    height: 20px;
+}
+
+.size3 {
+    width: 10px;
+}
+```
+
+### `%clearfix`
+
+清除浮动。
+
+Sass:
+
+```sass
+.float
+    @extends %clearfix
+```
+
+### `%ellipsis`
+
+折叠文本。
