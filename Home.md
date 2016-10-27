@@ -1,3 +1,5 @@
+# 使用说明
+
 ## 目录结构
 
 ```
@@ -6,7 +8,7 @@ Project/
 │   ├── css/
 │   │   └── style.{sass, less, css}
 │   ├── image/
-│   │   └── picture.{jpg, png, svg, gif}
+│   │   └── picture.{jpg, png, svg, gif,ico}
 │   ├── module/
 │   │   │── common/
 │   │   └── app.js
@@ -45,3 +47,32 @@ $ npm run <command>
 | source | 该模式用于调试，编译输出未压缩的代码 | 1 |
 | release | 该模式用于发布到线上，编译输出压缩后的代码 | 1 |
 | vendor-test| vendor 的测试用套件，启动内置服务用于浏览测试结果 | 1 |
+
+## 支持的语言、文件格式
+
+**script**
+- [x] ECMAScript 6
+- [x] JavaScript
+- [ ] TypeScript
+
+**stylesheet**
+- [x] Css
+- [x] Less
+- [x] Sass, Scss
+
+**view**
+- [x] HTML
+- [x] Pug
+
+**image**
+- [x] jpg
+- [x] png
+- [x] gif
+- [x] svg
+- [x] ico
+
+**font**
+- [x] ttf
+- [x] eot
+- [x] woff
+- [x] svg
